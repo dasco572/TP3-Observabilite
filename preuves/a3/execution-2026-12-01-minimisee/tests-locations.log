@@ -1,0 +1,81 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------------< hai913i.tp3:locations >------------------------
+[INFO] Building TP3 — service des locations 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ locations ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 0 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.15.0:compile (default-compile) @ locations ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ locations ---
+[INFO] skip non existing resourceDirectory /home/dangue/Documents/TP3-Evolution/velos-tp3/locations/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.15.0:testCompile (default-testCompile) @ locations ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ locations ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running hai913i.tp3.locations.api.ApplicationTest
+10:43:32.055 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [hai913i.tp3.locations.api.ApplicationTest]: ApplicationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:43:32.143 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration hai913i.tp3.locations.Application for test class hai913i.tp3.locations.api.ApplicationTest
+10:43:32.182 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [hai913i.tp3.locations.api.ApplicationTest]: ApplicationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+10:43:32.183 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration hai913i.tp3.locations.Application for test class hai913i.tp3.locations.api.ApplicationTest
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.069 s -- in hai913i.tp3.locations.api.ApplicationTest
+[INFO] Running hai913i.tp3.locations.service.ServiceLocationsTest
+{"@timestamp":"2026-12-01T09:43:34.960422200Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.965344027Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.cloturee","station":{"depart":"ST-COMEDIE"},"location":{"duree_minutes":1,"montant_centimes":105},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.966594944Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"restitution","etape":"verification_etat"},"echec":{"categorie":"location_deja_cloturee"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.970352797Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"verification_abonne"},"echec":{"categorie":"abonne_refuse"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.971710604Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.976252672Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"restitution","etape":"recherche_location"},"echec":{"categorie":"location_introuvable"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.977562600Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.977923374Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.981357090Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.981771375Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.cloturee","station":{"depart":"ST-COMEDIE"},"location":{"duree_minutes":11,"montant_centimes":155},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.984663279Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.985067654Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.cloturee","station":{"depart":"ST-COMEDIE"},"location":{"duree_minutes":1,"montant_centimes":105},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.986680949Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"verification_abonne"},"echec":{"categorie":"abonne_refuse"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.988293092Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"retrait_parc"},"echec":{"categorie":"parc_indisponible"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:34.990459861Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.040 s -- in hai913i.tp3.locations.service.ServiceLocationsTest
+[INFO] Running hai913i.tp3.locations.service.JournalLocationsTest
+{"@timestamp":"2026-12-01T09:43:35.237313395Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.cloturee","station":{"depart":"ST-COMEDIE"},"location":{"duree_minutes":1,"montant_centimes":105},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.249735548Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.ouverte","station":{"depart":"ST-COMEDIE"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.258672949Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"retrait_parc"},"echec":{"categorie":"parc_indisponible"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.312589994Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"verification_abonne"},"echec":{"categorie":"inattendu"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.323436803Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"retrait_parc"},"echec":{"categorie":"inattendu"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.336887819Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"ouverture","etape":"enregistrement_ouverture"},"echec":{"categorie":"inattendu"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.349374703Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"restitution","etape":"recherche_location"},"echec":{"categorie":"inattendu"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.364157157Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"restitution","etape":"depot_parc"},"echec":{"categorie":"inattendu"},"ecs":{"version":"8.11"}}
+{"@timestamp":"2026-12-01T09:43:35.374923086Z","log":{"level":"ERROR","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":86680,"thread":{"name":"main"}},"service":{"name":"locations","node":{}},"message":"location.echec","location":{"operation":"restitution","etape":"enregistrement_cloture"},"echec":{"categorie":"inattendu"},"ecs":{"version":"8.11"}}
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.381 s -- in hai913i.tp3.locations.service.JournalLocationsTest
+[INFO] Running hai913i.tp3.locations.service.TarifTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in hai913i.tp3.locations.service.TarifTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ locations ---
+[INFO] Building jar: /home/dangue/Documents/TP3-Evolution/velos-tp3/locations/target/locations.jar
+[INFO] 
+[INFO] --- spring-boot:4.1.1:repackage (repackage) @ locations ---
+[INFO] Replacing main artifact /home/dangue/Documents/TP3-Evolution/velos-tp3/locations/target/locations.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/dangue/Documents/TP3-Evolution/velos-tp3/locations/target/locations.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.152 s
+[INFO] Finished at: 2026-12-01T10:43:36+01:00
+[INFO] ------------------------------------------------------------------------

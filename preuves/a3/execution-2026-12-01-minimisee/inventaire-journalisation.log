@@ -1,0 +1,20 @@
+locations/src/main/java/hai913i/tp3/locations/service/ServiceLocations.java:8:import org.slf4j.Logger;
+locations/src/main/java/hai913i/tp3/locations/service/ServiceLocations.java:9:import org.slf4j.LoggerFactory;
+locations/src/main/java/hai913i/tp3/locations/service/ServiceLocations.java:38:    private static final Logger log = LoggerFactory.getLogger(ServiceLocations.class);
+locations/src/main/java/hai913i/tp3/locations/service/ServiceLocations.java:91:        log.atInfo().setMessage("location.ouverte")
+locations/src/main/java/hai913i/tp3/locations/service/ServiceLocations.java:126:        log.atInfo().setMessage("location.cloturee")
+locations/src/main/java/hai913i/tp3/locations/service/ServiceLocations.java:145:        log.atError().setMessage("location.echec")
+locations/src/main/resources/application.properties:7:logging.level.root=WARN
+locations/src/main/resources/application.properties:8:logging.level.hai913i.tp3.locations=INFO
+locations/src/main/resources/application.properties:10:logging.structured.format.console=ecs
+parc/src/main/java/hai913i/tp3/parc/service/ServiceParc.java:5:import org.slf4j.Logger;
+parc/src/main/java/hai913i/tp3/parc/service/ServiceParc.java:6:import org.slf4j.LoggerFactory;
+parc/src/main/java/hai913i/tp3/parc/service/ServiceParc.java:25:    private static final Logger log = LoggerFactory.getLogger(ServiceParc.class);
+parc/src/main/java/hai913i/tp3/parc/service/ServiceParc.java:106:        log.atError().setMessage("parc.mouvement_refuse")
+parc/src/main/resources/application.properties:7:logging.level.root=WARN
+parc/src/main/resources/application.properties:8:logging.level.hai913i.tp3.parc=INFO
+parc/src/main/resources/application.properties:9:logging.structured.format.console=ecs
+frontend/src/app/core/observability/browser-logger.ts:10:export class BrowserLogger {
+frontend/src/app/core/observability/browser-logger.ts:12:    console.error(
+frontend/src/app/parc/parc-store.ts:19:import { Action, BrowserLogger, Etape } from '../core/observability/browser-logger';
+frontend/src/app/parc/parc-store.ts:29:  private readonly journal = inject(BrowserLogger);

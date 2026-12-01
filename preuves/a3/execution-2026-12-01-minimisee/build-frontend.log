@@ -1,0 +1,16 @@
+
+> frontend@1.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-B5LGYEPK.js    | main          | 151.81 kB |                44.07 kB
+styles-HWDFB3XR.css | styles        | 808 bytes |               808 bytes
+
+                    | Initial total | 152.62 kB |                44.88 kB
+
+Application bundle generation complete. [1.519 seconds] - 2026-12-01T09:43:39.444Z
+
+Output location: /home/dangue/Documents/TP3-Evolution/velos-tp3/frontend/dist/frontend
+

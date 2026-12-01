@@ -1,0 +1,64 @@
+Début : 2026-12-01T09:45:48.982Z
+Journaux : journaux/a3-a9rrCj
+Preuves : preuves/a3/execution-2026-12-01-minimisee
+parc prêt, PID 88986
+locations prêt, PID 89169
+scénario                        statut    durée  but d'observation
+------------------------------------------------------------------------------------------------
+1. parcours nominal             200          11 ms  le cas qui marche, de bout en bout
+2. ouverture de location        201         383 ms  un jalon métier que personne ne devine
+3. station sans vélo            409          48 ms  un refus, et non une panne
+4. station hors service         503          18 ms  un échec provoqué par L'AUTRE service
+5. abonné refusé                401           7 ms  un secret envoyé pour de bon
+6. rapport d'exploitation       200         587 ms  l'opération lente : où passe le temps ?
+7. restitution                  200         131 ms  la clôture, sa durée et son montant
+
+le scénario le plus long est « 6. rapport d'exploitation » : 587 ms.
+Rien ici ne dit POURQUOI. C'est la question du TP.
+OK scénarios seuls : 1 ouverture(s), 1 clôture(s), 3 échec(s) Locations, 2 refus Parc.
+OK : JSON réel, champs métier limités, durée et centimes numériques ; recherche complémentaire sans alerte.
+OK : aucun compte local ni chemin de projet dans les messages de démarrage.
+Extrait réel complet : {"@timestamp":"2026-12-01T09:45:59.252961524Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":89169,"thread":{"name":"http-nio-8080-exec-9"}},"service":{"name":"locations","version":"1.0.0","node":{}},"message":"location.cloturee","station":{"depart":"ST-COMEDIE"},"location":{"duree_minutes":1,"montant_centimes":105},"ecs":{"version":"8.11"}}
+Redémarrage volontaire sur bases en mémoire neuves avant les contrôles fonctionnels.
+parc prêt, PID 89337
+locations prêt, PID 89456
+=== 1. le parc de départ ===
+  OK   nombre de stations                                   
+  OK   codes des stations                                   
+  OK   vélos retirables par station                         
+  OK   total des vélos retirables                           
+  OK   stations hors service                                
+
+=== 2. ce que l interface web voit ===
+  OK   nombre de stations vues du frontal                   
+  OK   stations louables                                    
+
+=== 3. ouvrir, consulter, restituer ===
+  OK   ouverture : statut                                   
+  OK   ouverture : référence                                
+  OK   ouverture : vélo retiré                              
+  OK   ouverture : état                                     
+  OK   rapport : statut                                     
+  OK   rapport : indice de rotation                         
+  OK   rapport : locations à cette station                  
+  OK   restitution : statut                                 
+  OK   restitution : durée facturée                         
+  OK   restitution : montant                                
+  OK   restitution : état                                   
+
+=== 4. les refus ===
+  OK   station sans vélo : statut                           
+  OK   station hors service : statut                        
+  OK   station inconnue : statut                            
+  OK   mot de passe faux : statut                           
+  OK   mot de passe faux : le message ne reprend pas le secret 
+  OK   restitution déjà faite : statut                      
+
+OK : le socle fonctionnel est conforme (21 contrôles).
+Lignes individuelles OK réellement comptées : 24
+OK cumul des deux passages : 2 ouverture(s), 2 clôture(s), 8 échec(s) Locations, 5 refus Parc.
+OK : JSON réel, champs métier limités, durée et centimes numériques ; recherche complémentaire sans alerte.
+OK : aucun compte local ni chemin de projet dans les messages de démarrage.
+Extrait réel complet : {"@timestamp":"2026-12-01T09:46:09.415341080Z","log":{"level":"INFO","logger":"hai913i.tp3.locations.service.ServiceLocations"},"process":{"pid":89456,"thread":{"name":"http-nio-8080-exec-6"}},"service":{"name":"locations","version":"1.0.0","node":{}},"message":"location.cloturee","station":{"depart":"ST-COMEDIE"},"location":{"duree_minutes":1,"montant_centimes":105},"ecs":{"version":"8.11"}}
+Fin : 2026-12-01T09:46:09.942Z
+Services arrêtés. Exécuter ensuite : node resources/verifier-confidentialite.mjs --journaux journaux

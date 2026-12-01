@@ -1,0 +1,28 @@
+
+> frontend@1.0.0 test
+> ng test --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files         | Names                    |  Raw size
+spec-app-parc-parc-store.js | spec-app-parc-parc-store |  12.96 kB | 
+chunk-RSTWSNOR.js           | -                        |   4.75 kB | 
+spec-app-parc-parc-api.js   | spec-app-parc-parc-api   |   3.64 kB | 
+chunk-VHIKDSF7.js           | -                        |   1.65 kB | 
+init-testbed.js             | init-testbed             |   1.21 kB | 
+styles.css                  | styles                   |   1.07 kB | 
+vitest-mock-patch.js        | vitest-mock-patch        | 974 bytes | 
+
+                            | Initial total            |  26.25 kB
+
+Application bundle generation complete. [1.075 seconds] - 2026-12-01T09:43:41.105Z
+
+
+ RUN  v4.1.11 /home/dangue/Documents/TP3-Evolution/velos-tp3/frontend
+
+
+ Test Files  2 passed (2)
+      Tests  18 passed (18)
+   Start at  10:43:41
+   Duration  797ms (transform 82ms, setup 336ms, import 89ms, tests 89ms, environment 839ms)
+

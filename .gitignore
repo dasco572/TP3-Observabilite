@@ -29,3 +29,7 @@ Thumbs.db
 # Journaux et captures locales
 *.log
 captures/
+
+# Preuves A3 demandées pour le compte-rendu : seule l'exécution finale est retenue.
+# Les essais initiaux et journaux/ restent locaux ; aucun ajout automatique à l'index.
+!preuves/a3/execution-2026-12-01-minimisee/*.log
