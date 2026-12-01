@@ -16,6 +16,7 @@ import { firstValueFrom, Observable } from 'rxjs';
 import { Echec, echecDepuis } from './parc-errors';
 import { ParcApi } from './parc-api';
 import { Location, Rapport, Station } from './parc-models';
+import { Action, BrowserLogger, Etape } from '../core/observability/browser-logger';
 
 export type Resultat =
   | { readonly etat: 'vide' }
@@ -25,6 +26,7 @@ export type Resultat =
 @Injectable({ providedIn: 'root' })
 export class ParcStore {
   private readonly api = inject(ParcApi);
+  private readonly journal = inject(BrowserLogger);
 
   private readonly _stations = signal<readonly Station[]>([]);
   private readonly _locations = signal<readonly Location[]>([]);
@@ -46,7 +48,7 @@ export class ParcStore {
 
   /** Charge les stations, puis les locations (l'état initial de la page). */
   rafraichir(): Promise<void> {
-    return this.geste(async () => {
+    return this.geste('rafraichir', async () => {
       const stations = await this.appeler(this.api.stations());
       const locations = await this.appeler(this.api.locations());
       this._stations.set(stations);
@@ -57,16 +59,18 @@ export class ParcStore {
   }
 
   louer(codeStation: string): Promise<void> {
-    return this.geste(async () => {
+    return this.geste('louer', async (rechargement) => {
       const location = await this.appeler(this.api.ouvrir(codeStation));
+      rechargement();
       await this.recharger();
       return `location ${location.reference} ouverte : vélo ${location.identifiantVelo}`;
     });
   }
 
   rendre(reference: string, codeStation: string): Promise<void> {
-    return this.geste(async () => {
+    return this.geste('rendre', async (rechargement) => {
       const location = await this.appeler(this.api.restituer(reference, codeStation));
+      rechargement();
       await this.recharger();
       return (
         `location ${location.reference} clôturée : ${location.dureeMinutes} min, ` +
@@ -77,7 +81,7 @@ export class ParcStore {
 
   /** Le geste long. */
   voirRapport(reference: string): Promise<void> {
-    return this.geste(async () => {
+    return this.geste('voir_rapport', async () => {
       const rapport = await this.appeler(this.api.rapport(reference));
       this._rapport.set(rapport);
       return `rapport de ${rapport.reference} établi`;
@@ -90,13 +94,22 @@ export class ParcStore {
    * Un geste de l'utilisateur générant un état d'attente d'un travail, un résultat,
    * et éventuellement un échec traduit.
    */
-  private async geste(travail: () => Promise<string>): Promise<void> {
+  private async geste(
+    action: Action,
+    travail: (rechargement: () => void) => Promise<string>,
+  ): Promise<void> {
+    let etape: Etape = 'operation';
     this._enCours.set(true);
     this._resultat.set({ etat: 'vide' });
     try {
-      this._resultat.set({ etat: 'succes', message: await travail() });
+      const message = await travail(() => {
+        etape = 'rechargement';
+      });
+      this._resultat.set({ etat: 'succes', message });
     } catch (cause) {
-      this._resultat.set({ etat: 'echec', echec: echecDepuis(cause) });
+      const echec = echecDepuis(cause);
+      this.journal.echec(action, etape, echec.categorie);
+      this._resultat.set({ etat: 'echec', echec });
     } finally {
       this._enCours.set(false);
     }

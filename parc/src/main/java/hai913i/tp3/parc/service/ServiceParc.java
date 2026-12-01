@@ -2,6 +2,8 @@ package hai913i.tp3.parc.service;
 
 import java.util.List;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -19,6 +21,8 @@ import hai913i.tp3.parc.domaine.Velo;
  */
 @Service
 public class ServiceParc {
+
+    private static final Logger log = LoggerFactory.getLogger(ServiceParc.class);
 
     private final ParcDepot depot;
     private final int consolidationMs;
@@ -49,13 +53,13 @@ public class ServiceParc {
      * @throws MouvementImpossible la station n'a plus aucun vélo disponible
      */
     public Velo retirer(String code) {
-        Station station = station(code);
+        Station station = stationPourMouvement(code, "retrait");
         if (station.horsService()) {
-            throw new StationIndisponible(code);
+            throw refus("retrait", "station_hors_service", new StationIndisponible(code));
         }
         Velo velo = depot.premierDisponible(code)
-                .orElseThrow(() -> new MouvementImpossible(
-                        "aucun vélo disponible à la station " + code));
+                .orElseThrow(() -> refus("retrait", "aucun_velo_disponible",
+                        new MouvementImpossible("aucun vélo disponible à la station " + code)));
         depot.retirer(velo.identifiant());
         return new Velo(velo.identifiant(), null, EtatVelo.EN_COURSE);
     }
@@ -70,20 +74,40 @@ public class ServiceParc {
      *                             course, ou toutes les bornes sont occupées
      */
     public Velo deposer(String code, String identifiant) {
-        Station station = station(code);
+        Station station = stationPourMouvement(code, "depot");
         if (station.horsService()) {
-            throw new StationIndisponible(code);
+            throw refus("depot", "station_hors_service", new StationIndisponible(code));
         }
         Velo velo = depot.velo(identifiant)
-                .orElseThrow(() -> new MouvementImpossible("vélo inconnu : " + identifiant));
+                .orElseThrow(() -> refus("depot", "velo_inconnu",
+                        new MouvementImpossible("vélo inconnu : " + identifiant)));
         if (velo.etat() != EtatVelo.EN_COURSE) {
-            throw new MouvementImpossible("le vélo " + identifiant + " n'est pas en course");
+            throw refus("depot", "velo_pas_en_course",
+                    new MouvementImpossible("le vélo " + identifiant + " n'est pas en course"));
         }
         if (depot.presents(code) >= station.capacite()) {
-            throw new MouvementImpossible("toutes les bornes de " + code + " sont occupées");
+            throw refus("depot", "station_pleine",
+                    new MouvementImpossible("toutes les bornes de " + code + " sont occupées"));
         }
         depot.deposer(identifiant, code);
         return new Velo(identifiant, code, EtatVelo.DISPONIBLE);
+    }
+
+    private Station stationPourMouvement(String code, String operation) {
+        try {
+            return station(code);
+        } catch (StationIntrouvable faute) {
+            throw refus(operation, "station_inconnue", faute);
+        }
+    }
+
+    private static <T extends RuntimeException> T refus(String operation, String categorie, T faute) {
+        // La branche métier connaît le motif ; ni les arguments ni la faute ne sont imprimés.
+        log.atError().setMessage("parc.mouvement_refuse")
+                .addKeyValue("parc.operation", operation)
+                .addKeyValue("echec.categorie", categorie)
+                .log();
+        return faute;
     }
 
     /**

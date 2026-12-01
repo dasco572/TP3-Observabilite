@@ -8,6 +8,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
+import { afterEach, vi } from 'vitest';
 
 import { ParcApi } from './parc-api';
 import { ParcStore } from './parc-store';
@@ -58,6 +59,52 @@ function configurer(api: Partial<ParcApi>) {
 }
 
 describe('ParcStore', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('journalise une seule erreur JSON sans recopier la reponse sensible', async () => {
+    const sortie = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = configurer({
+      ouvrir: () => throwError(() => new HttpErrorResponse({
+        status: 503, error: { detail: 'adresse@exemple.fr secret-test' },
+      })),
+    });
+    await store.louer('ST-PEYROU');
+    expect(sortie).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(sortie.mock.calls[0][0])).toEqual({
+      niveau: 'ERROR', message: 'interface.action_echouee',
+      'interface.action': 'louer', 'interface.etape': 'operation',
+      'echec.categorie': 'refus-du-service',
+    });
+  });
+
+  it('distingue le rechargement en echec apres une ouverture reussie', async () => {
+    const sortie = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = configurer({
+      ouvrir: () => of(EN_COURS),
+      stations: () => throwError(() => new HttpErrorResponse({ status: 0 })),
+    });
+    await store.louer('ST-COMEDIE');
+    expect(sortie).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(sortie.mock.calls[0][0])).toEqual({
+      niveau: 'ERROR', message: 'interface.action_echouee',
+      'interface.action': 'louer', 'interface.etape': 'rechargement',
+      'echec.categorie': 'injoignable',
+    });
+    expect(store.resultat().etat).toBe('echec');
+    expect(store.enCours()).toBe(false);
+  });
+
+  it('ne reemet pas le succes metier du service dans le frontal', async () => {
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    const erreur = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const store = configurer({
+      ouvrir: () => of(EN_COURS), stations: () => of(STATIONS), locations: () => of([EN_COURS]),
+    });
+    await store.louer('ST-COMEDIE');
+    expect(info).not.toHaveBeenCalled();
+    expect(erreur).not.toHaveBeenCalled();
+  });
+
   it('part de l etat vide', () => {
     const store = configurer({});
     expect(store.resultat().etat).toBe('vide');
